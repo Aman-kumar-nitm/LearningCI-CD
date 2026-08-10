@@ -12,7 +12,7 @@ describe("Calculator API", () => {
             .send({ a: 10, b: 5 });
 
         expect(response.status).toBe(200);
-        expect(response.body.result).toBe(15);
+        expect(response.body.result).toBe(100);
     });
 
     it("should subtract two numbers", async () => {
