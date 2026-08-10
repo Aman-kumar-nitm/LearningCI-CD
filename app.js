@@ -2,7 +2,7 @@ const express = require("express");
 
 const app = express();
 const PORT = 3000;
-
+app.use(express.json());
 app.get("/", (req, res) => {
     res.send("Hello from my first DevOps application!");
 });
@@ -17,6 +17,43 @@ app.get("/hello/:name", (req, res) => {
     });
 });
 
-app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running on port ${PORT}`);
+app.post("/add", (req, res) => {
+    const { a, b } = req.body;
+
+    res.json({
+        result: a + b
+    });
 });
+
+app.post("/subtract", (req, res) => {
+    const { a, b } = req.body;
+
+    res.json({
+        result: a - b
+    });
+});
+
+app.post("/multiply", (req, res) => {
+    const { a, b } = req.body;
+
+    res.json({
+        result: a * b
+    });
+});
+
+app.post("/divide", (req, res) => {
+    const { a, b } = req.body;
+
+    if (b === 0) {
+        return res.status(400).json({
+            error: "Cannot divide by zero"
+        });
+    }
+
+    res.json({
+        result: a / b
+    });
+});
+
+
+module.exports = app;
