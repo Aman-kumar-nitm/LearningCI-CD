@@ -2,5 +2,5 @@ node_modules
 .git
 .github
 npm-debug.log
-
+.env
 // put dotenv and all sensitive file that contain env info here because when we create images those things will not go into container and images and whenever required either we explicitly provide that like docker run -e DB_PASSWORD="myrealpassword" or cloud services give feature like secret manager and all 

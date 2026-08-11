@@ -70,4 +70,6 @@ jobs:
             sudo docker run -d \
               --name my-node-container \
               -p 3000:3000 \
+              -e AWS_REGION=ap-south-1 \
+              -e S3_BUCKET_NAME=ci-cd-practise-bucket \
               ${{ secrets.DOCKERHUB_USERNAME }}/my-node-app:latest
