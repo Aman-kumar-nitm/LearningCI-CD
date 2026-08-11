@@ -106,7 +106,7 @@ app.get("/s3-data", async (req, res) => {
         console.error("S3 download error:", error);
 
         res.status(500).json({
-            error: "Failed to read data from S3"
+            error: "Failed to read data from S3 this is updated"
         });
     }
 });
